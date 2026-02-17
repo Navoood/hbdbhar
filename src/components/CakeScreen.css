@@ -1,0 +1,151 @@
+.cake-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffe0f0, #ffe9cc);
+  padding: 16px;
+  text-align: center;
+  font-family: sans-serif;
+  overflow: hidden;
+  position: relative;
+  /* Ensure z-index works with HeartsLayer */
+}
+
+.cake-screen__content {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 2;
+  /* Content above hearts */
+}
+
+.cake-screen__text {
+  font-size: 0.9rem;
+  color: #886070;
+  margin-bottom: 8px;
+}
+
+.cake-screen__instruction {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #553040;
+  margin-bottom: 32px;
+}
+
+.cake-screen__cake-area {
+  display: inline-block;
+  margin: 32px 0;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cake-screen__cake-area:active {
+  transform: scale(0.98);
+}
+
+.cake-screen__cake-top {
+  position: relative;
+  /* Bigger on desktop, responsive on mobile */
+  width: min(70vw, 320px);
+  height: min(70vw, 320px);
+  border-radius: 50%;
+  /* Cream / vanilla gradient */
+  background: radial-gradient(circle at 30% 30%, #fff7e0, #f5d49a);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+  border: 6px solid #fff;
+  /* Faux frosting texturing on edge */
+}
+
+/* Optional: Add some "frosting" decorations or texture */
+.cake-screen__cake-top::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.cake-screen__cake-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(90, 60, 40, 0.85);
+  /* Choc/Dark brown text */
+  z-index: 1;
+}
+
+.cake-screen__candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  /* hit area size */
+  height: 40px;
+  z-index: 10;
+}
+
+.cake-screen__candle-body {
+  width: 8px;
+  height: 26px;
+  border-radius: 999px;
+  /* Soft blue tone */
+  background: linear-gradient(180deg, #93c5fd, #3b82f6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  margin-top: -2px;
+  /* slight overlap with flame */
+}
+
+.cake-screen__candle--unlit .cake-screen__candle-body {
+  background: #cbd5e1;
+  /* Greyish for unlit */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.cake-screen__flame {
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 4px rgba(255, 165, 0, 0.6));
+  animation: cake-flame-bounce 0.8s infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes cake-flame-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-3px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+.cake-screen__counter {
+  font-size: 1.2rem;
+  color: #553040;
+  margin-top: 32px;
+  font-weight: 500;
+  min-height: 1.5em;
+  /* prevent jump if empty */
+}

@@ -1,0 +1,111 @@
+.hearts-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(244, 114, 182, 0.4);
+    /* Pinkish-red, semi-transparent */
+    font-size: 14px;
+    animation: hearts-float 16s linear infinite;
+    user-select: none;
+}
+
+/* Distribute hearts nicely */
+.heart--1 {
+    left: 10%;
+    animation-delay: 0s;
+    font-size: 16px;
+}
+
+.heart--2 {
+    left: 30%;
+    animation-delay: 4s;
+    font-size: 12px;
+}
+
+.heart--3 {
+    left: 55%;
+    animation-delay: 8s;
+    font-size: 18px;
+}
+
+.heart--4 {
+    left: 80%;
+    animation-delay: 12s;
+    font-size: 14px;
+}
+
+.heart--5 {
+    left: 20%;
+    animation-delay: 2s;
+    font-size: 15px;
+}
+
+.heart--6 {
+    left: 40%;
+    animation-delay: 6s;
+    font-size: 13px;
+}
+
+.heart--7 {
+    left: 60%;
+    animation-delay: 10s;
+    font-size: 17px;
+}
+
+.heart--8 {
+    left: 85%;
+    animation-delay: 14s;
+    font-size: 14px;
+}
+
+.heart--9 {
+    left: 15%;
+    animation-delay: 1s;
+    font-size: 19px;
+}
+
+.heart--10 {
+    left: 45%;
+    animation-delay: 5s;
+    font-size: 12px;
+}
+
+.heart--11 {
+    left: 70%;
+    animation-delay: 9s;
+    font-size: 15px;
+}
+
+.heart--12 {
+    left: 90%;
+    animation-delay: 13s;
+    font-size: 16px;
+}
+
+@keyframes hearts-float {
+    0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.6;
+        transform: translateY(90vh) translateX(5px) rotate(10deg);
+    }
+
+    85% {
+        opacity: 0.6;
+        transform: translateY(10vh) translateX(-5px) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+}
